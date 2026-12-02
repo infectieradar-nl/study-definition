@@ -16,7 +16,7 @@ class SwabStudyfull_Def extends SurveyDefinition {
         ['nl', 'Aantal zelftestdeelnemers is bereikt']
       ]),
       description: new Map([
-        ['nl', 'Geef hier aan of we je later kunnen vragen om alsnog mee te doen met zelftesten']
+        ['nl', 'Geef hier aan of we je later kunnen vragen om alsnog mee te doen met het zelftest-onderzoek']
       ]),
       durationText: new Map([
         ['nl', 'Invullen duurt minder dan 1 minuut']
@@ -53,7 +53,7 @@ class ExplanationText extends Item {
         ComponentGenerators.markdown({
           content: new Map([
             ["nl", `
-Op dit moment is het maximaal aantal deelnemers voor het ontvangen van zelftesten bereikt. Dit betekend dat je elke week je klachten door geeft maar dat je geen zelftest hoeft te doen (voor het onderzoek) of iets hoeft op te sturen naar het RIVM als je klachten hebt. Je informatie en deelname is nog steeds zeer waardevol.
+Op dit moment is het maximaal aantal deelnemers voor het zelftest-onderzoek bereikt. Dit betekend dat je elke week je klachten door geeft maar dat je niets hoeft op te sturen naar het RIVM als je klachten hebt. Je informatie en deelname is nog steeds zeer waardevol.
 `
             ],
           ]),

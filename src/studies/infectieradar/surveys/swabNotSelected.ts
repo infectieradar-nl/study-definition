@@ -1,14 +1,12 @@
-import { SurveyEngine, SurveyItems } from 'case-editor-tools/surveys';
+import { SurveyItems } from 'case-editor-tools/surveys';
 import { Item, SurveyDefinition } from 'case-editor-tools/surveys/types';
 import { ComponentGenerators } from 'case-editor-tools/surveys/utils/componentGenerators';
 import { Expression } from 'survey-engine/data_types';
 import { surveyKeys } from '../constants';
-import { ParticipantFlags } from '../participantFlags';
 
 
 class SwabNotSelected_Def extends SurveyDefinition {
   Explanation: ExplanationText;
-  RecommendTest: RecommendTest;
 
   constructor(isRequired?: boolean) {
     super({
@@ -27,31 +25,11 @@ class SwabNotSelected_Def extends SurveyDefinition {
 
     // const required = isRequired !== undefined ? isRequired : false;
 
-    const hasRecentSymptoms = SurveyEngine.participantFlags.hasKeyAndValue(
-      ParticipantFlags.selfSwabbingHasRecentSymptomsInLastWeekly.key, ParticipantFlags.selfSwabbingHasRecentSymptomsInLastWeekly.values.true
-    );
-
-    const hasNoRecentTest = SurveyEngine.participantFlags.hasKeyAndValue(
-      ParticipantFlags.selfSwabbingHasNoTestInLastWeekly.key, ParticipantFlags.selfSwabbingHasNoTestInLastWeekly.values.true
-    );
-
-    const hasSymptomsButNoRecentTest = SurveyEngine.logic.and(
-      hasRecentSymptoms,
-      hasNoRecentTest
-    )
-
-    this.Explanation = new ExplanationText(
-      this.key,
-      SurveyEngine.logic.not(hasSymptomsButNoRecentTest)
-    );
-    this.RecommendTest = new RecommendTest(this.key,
-      hasSymptomsButNoRecentTest
-    );
+    this.Explanation = new ExplanationText(this.key);
   }
 
   buildSurvey() {
     this.addItem(this.Explanation.get());
-    this.addItem(this.RecommendTest.get());
   }
 }
 
@@ -88,41 +66,5 @@ Nogmaals dank voor het melden.
     })
   }
 }
-
-class RecommendTest extends Item {
-  constructor(parentKey: string, condition?: Expression) {
-    super(parentKey, 'RecommendTest');
-
-    this.condition = condition;
-  }
-
-  buildItem() {
-    return SurveyItems.display({
-      parentKey: this.parentKey,
-      itemKey: this.itemKey,
-      condition: this.condition,
-      content: [
-        ComponentGenerators.markdown({
-          content: new Map([
-            ["nl", `
-## Doe alsjeblieft een coronazelftest.
-
-Deze week ben je **NIET** geselecteerd voor het insturen van een neus- of keelmonster, maar we vragen je wel om een coronazelftest te doen.
-Dit omdat je klachten hebt die duiden op een luchtweginfectie.
-De uitslag van deze zelftest kan je eenvoudig doorgeven door nogmaals de link in je (wekelijkse) e-mail te klikken.
-Heb je geen zelftesten meer: bestel dan nieuwe via [GLEAN](https://rivmportal.glean.nl/user/auth).
-
-Nogmaals dank voor het melden.
-`
-            ],
-          ]),
-          className: '',
-        })
-      ]
-    })
-  }
-}
-
-
 
 export const SwabNotSelected = new SwabNotSelected_Def(true);

@@ -59,7 +59,7 @@ Hiermee draag je bij aan kennis over welke virussen deze week klachten veroorzak
 Het is echter belangrijk dat je in staat bent om het monster in de komende 24 uur te nemen.
 Lukt dit?
 
-Als je mee doet ontvang je na minimaal twee weken een uitslag in je zelftestportaal.
+Als je mee doet ontvang je na minimaal twee weken een uitslag in het portaal 'persoonlijke resultaten' binnen Infectieradar.
 `
 
   buildItem(): SurveySingleItem {
@@ -139,11 +139,10 @@ Na het afnemen stuur je het monster zo spoedig mogelijk op naar het RIVM (gebrui
 
 - Houd rekening met de lichtingstijden van de brievenbus zodat het monster niet onnodig lang onderweg is in de post. Is het vandaag vrijdag, zaterdag of zondag, leg het monster dan in de afgesloten retourenvelop in de koelkast. Doe de retourenvelop maandag op de bus.
 - Wanneer je in isolatie zit ivm corona, dan kan je het monster in de afgesloten retourenvelop in de koelkast bewaren tot je isolatie is afgelopen, of een huisgenoot (die niet in isolatie zit) kan het op de bus doen.
-- **Extra verzoek: doe ook een corona zelftest en voeg deze toe aan de gele retourenvelop** (alleen de witte test-cassette, daar waar de C- en T-streepjes op staan). In de gele retourenvelop zitten dan het neus- en keelmonster en de test-cassette.
 
-Je ontvangt automatisch een nieuw zelftest-pakket, bestel daarom niets extra.
+Je ontvangt automatisch een nieuw testpakket, bestel daarom niets extra.
 
-Het resultaat van jouw neus- en keelmonster wordt na 2 weken teruggekoppeld zodat je weet wat de oorzaak van jouw klachten was. Het resultaat vind je terug in het GLEAN portaal. Je ontvangt hiervoor een bericht.
+Het resultaat van jouw neus- en keelmonster wordt na 2 weken teruggekoppeld zodat je weet wat de oorzaak van jouw klachten was. Het resultaat vind je terug in het portaal 'persoonlijke resultaten' binnen Infectieradar. Je ontvangt hiervoor een bericht.
 
 *Bovenstaande instructies ontvang je ook per e-mail.*
 

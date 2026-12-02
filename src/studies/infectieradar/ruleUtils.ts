@@ -50,40 +50,6 @@ const wasNotSampledRecently = () => StudyEngine.or(
   ),
 );
 
-const hasRecentPositiveTest = () => StudyEngine.or(
-  StudyEngine.and(
-    StudyEngine.singleChoice.any(Weekly.Q1b1NL.key, Weekly.Q1b1NL.optionKeys.positive),
-    StudyEngine.lt(
-      StudyEngine.timestampWithOffset({ hours: -71 }),
-      StudyEngine.getResponseValueAsNum(Weekly.Q1d1NL.key, 'rg.scg.0')
-    )),
-  StudyEngine.and(
-    StudyEngine.singleChoice.any(Weekly.Q1b3NL.key, Weekly.Q1b3NL.optionKeys.positive),
-    StudyEngine.lt(
-      StudyEngine.timestampWithOffset({ hours: -71 }),
-      StudyEngine.getResponseValueAsNum(Weekly.Q1d3NL.key, 'rg.scg.0')
-    )
-  )
-);
-
-/*
-not using this, for now symptoms are enough to be eligible for self - swabbing
-const hasRecentNegativeTest = () => StudyEngine.or(
-  StudyEngine.and(
-    StudyEngine.singleChoice.any(Weekly.Q1b1NL.key, Weekly.Q1b1NL.optionKeys.negative),
-    StudyEngine.lt(
-      StudyEngine.timestampWithOffset({ hours: -71 }),
-      StudyEngine.getResponseValueAsNum(Weekly.Q1d1NL.key, 'rg.scg.0')
-    )),
-  StudyEngine.and(
-    StudyEngine.singleChoice.any(Weekly.Q1b3NL.key, Weekly.Q1b3NL.optionKeys.negative),
-    StudyEngine.lt(
-      StudyEngine.timestampWithOffset({ hours: -71 }),
-      StudyEngine.getResponseValueAsNum(Weekly.Q1d3NL.key, 'rg.scg.0')
-    )
-  )
-);*/
-
 const hasRecentSymptoms = () => StudyEngine.and(
   StudyEngine.multipleChoice.any(
     Weekly.Q1.QSymptoms.key,
@@ -94,13 +60,6 @@ const hasRecentSymptoms = () => StudyEngine.and(
     StudyEngine.getResponseValueAsNum(Weekly.HS.Q3.key, 'rg.0')
   )
 );
-
-/*
-not using this, for now symptoms are enough to be eligible for self-swabbing
-const hasRecentNegativeTestAndRecentSymptoms = () => StudyEngine.and(
-  hasRecentNegativeTest(),
-  hasRecentSymptoms(),
-);*/
 
 const selfSwabbingReportKey = 'selfSwabbing'
 
@@ -135,16 +94,8 @@ export const handleSelfSwabbingLogic = () => StudyEngine.ifThen(
   ),
   // Then do following:
   StudyEngine.participantActions.reports.init(selfSwabbingReportKey),
-  StudyEngine.if(
-    hasRecentPositiveTest(),
-    // THEN POSITIVE CASE:
-    StudyEngine.do(
-      StudyEngine.participantActions.reports.updateData(selfSwabbingReportKey, 'positiveTest', 'true'),
-    ),
-    StudyEngine.do(
-      StudyEngine.participantActions.reports.updateData(selfSwabbingReportKey, 'positiveTest', 'false'),
-    )
-  ),
+  // Test results are no longer asked in the weekly survey; field is kept for continuity of the report:
+  StudyEngine.participantActions.reports.updateData(selfSwabbingReportKey, 'positiveTest', 'unknown'),
   StudyEngine.if(
     wasNotSampledRecently(),
     // If true:
@@ -201,23 +152,11 @@ export const handleSelfSwabbingLogic = () => StudyEngine.ifThen(
       ParticipantFlags.selfSwabbingHasRecentSymptomsInLastWeekly.values.false
     )
   ),
-  // Flag participant if they had no test result in the last weekly:
-  StudyEngine.if(
-    StudyEngine.multipleChoice.any(
-      Weekly.Q1aNL.key,
-      Weekly.Q1aNL.optionKeys.no,
-    ),
-    // If true:
-    StudyEngine.participantActions.updateFlag(
-      ParticipantFlags.selfSwabbingHasNoTestInLastWeekly.key,
-      ParticipantFlags.selfSwabbingHasNoTestInLastWeekly.values.true
-    ),
-    // Else:
-    StudyEngine.participantActions.updateFlag(
-      ParticipantFlags.selfSwabbingHasNoTestInLastWeekly.key,
-      ParticipantFlags.selfSwabbingHasNoTestInLastWeekly.values.false
-    )
-  )
+  // Test results are no longer asked in the weekly survey; flag is kept for continuity:
+  StudyEngine.participantActions.updateFlag(
+    ParticipantFlags.selfSwabbingHasNoTestInLastWeekly.key,
+    ParticipantFlags.selfSwabbingHasNoTestInLastWeekly.values.unknown
+  ),
   // setSelfSwabbingDebugFlags(),
 )
 
@@ -228,11 +167,6 @@ const setSelfSwabbingDebugFlags = () => StudyEngine.do(
     wasNotSampledRecently(),
     StudyEngine.participantActions.updateFlag('swDebugNotSampledRecently', 'true'),
     StudyEngine.participantActions.updateFlag('swDebugNotSampledRecently', 'false'),
-  ),
-  StudyEngine.if(
-    hasRecentNegativeTest(),
-    StudyEngine.participantActions.updateFlag('swDebugRecentNegativeTest', 'true'),
-    StudyEngine.participantActions.updateFlag('swDebugRecentNegativeTest', 'false'),
   ),
   StudyEngine.if(
     hasRecentSymptoms(),

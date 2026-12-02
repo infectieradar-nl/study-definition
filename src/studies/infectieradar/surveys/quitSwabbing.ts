@@ -56,7 +56,7 @@ class ExplanationText extends Item {
         ComponentGenerators.markdown({
           content: new Map([
             ["nl", `
-Je hebt eerder toestemming gegeven om deel te nemen aan de zelftest-studie binnen Infectieradar. Als je wilt kun je hieronder die toestemming weer intrekken. Je contactgegevens binnen Infectieradar worden dan verwijderd, en je zult geen zelftest gerelateerde vragen meer ontvangen. Wel blijf je deelnemen aan Infectieradar (maar dan zonder de zelftesten).
+Je hebt eerder toestemming gegeven om deel te nemen aan de zelftest-studie binnen Infectieradar. Als je wilt kun je hieronder die toestemming weer intrekken. Je contactgegevens binnen Infectieradar worden dan verwijderd, en je zult geen zelftest gerelateerde vragen meer ontvangen. Wel blijf je deelnemen aan Infectieradar (maar dan zonder het zelftest-onderzoek).
 `
             ],
           ]),

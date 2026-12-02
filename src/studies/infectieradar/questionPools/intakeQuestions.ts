@@ -3699,7 +3699,7 @@ export class SelfSwabInvite extends Item {
       isRequired: this.isRequired,
       condition: this.condition,
       questionText: new Map([
-        ["nl", "Wil je meedoen aan het zelftest-onderzoek binnen Infectieradar? Je ontvangt dan corona zelftesten en materiaal voor een neus- en keelmonster. Lees meer over dit onderzoek onder Informatie/Over het zelftest-onderzoek."],
+        ["nl", "Wil je meedoen aan het zelftest-onderzoek binnen Infectieradar? Je ontvangt dan materiaal voor een neus- en keelmonster. Lees meer over dit onderzoek onder Informatie/Over het zelftest-onderzoek."],
       ]),
       questionSubText: new Map([
         ["nl", "Dit griepseizoen onderzoeken we de oorzaak van luchtwegklachten. Zodat we beter weten hoeveel mensen klachten hebben door griep, corona, RSV en andere virussen. Wil je meedoen, vul dan Ja in, anders Nee"],

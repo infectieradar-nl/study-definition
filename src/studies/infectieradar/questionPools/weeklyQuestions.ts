@@ -2734,7 +2734,7 @@ export class SelfSwabTemporaryInfo extends Item {
   }
 
   markdownContent = `
-Meld elke week je klachten. Heb je luchtwegklachten zoals hoesten, verstopte neus en/of een zere keel doe dan een coronazelftest. Eventuele uitslagen van neus- en keelmonsters die je naar het RIVM hebt gestuurd in verband met het zelftest-onderzoek hoeven niet opnieuw gemeld te worden.
+Meld elke week je klachten. Eventuele uitslagen van neus- en keelmonsters die je naar het RIVM hebt gestuurd in verband met het zelftest-onderzoek hoeven niet opnieuw gemeld te worden.
 `
 
   buildItem(): SurveySingleItem {
@@ -2772,12 +2772,6 @@ export class QWithin24hours extends Item {
         ["nl", "Het lijkt erop dat je vandaag al een vragenlijst hebt ingevuld. Wat wil je doen?"],
       ]),
       responseOptions: [
-        {
-          key: '1', role: 'option',
-          content: new Map([
-            ["nl", "Ik wil een test-uitslag doorgeven. (Open alleen de test-vraag.)"],
-          ])
-        },
         {
           key: '2', role: 'option',
           content: new Map([

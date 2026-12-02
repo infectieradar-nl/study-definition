@@ -46,6 +46,7 @@ export const ParticipantFlags = {
     values: {
       true: 'true',
       false: 'false',
+      unknown: 'unknown',
     }
   },
   selfSwabbingHasRecentSymptomsInLastWeekly: {
