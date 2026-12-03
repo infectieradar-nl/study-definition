@@ -40,8 +40,6 @@ export const messageTypes = {
   infosAfterSelectionForSwabbing: 'infos-after-selection-for-swabbing',
   onOrderTestKitReceivedNkMonster: 'onOrderTestKitReceived-nk_monster',
   onOrderTestKitReceivedCorona: 'onOrderTestKitReceived-corona',
-  // Email telling the participant that a new message is waiting in the portal.
-  // Template: emailTemplates/participant-notification/
   participantNotification: 'participant-notification',
 }
 
@@ -56,7 +54,6 @@ export const studyCodeLists = {
 export enum CustomEventKeys {
   orderTestKit = 'order-test-kit',
   participantIdentifierLinked = 'participant-identifier-linked',
-  // Sent by infectieradar-tools after it adds a participantNotification report.
   participantNotificationAdded = 'participant-notification-added',
 }
 
