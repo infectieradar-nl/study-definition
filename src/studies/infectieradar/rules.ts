@@ -347,9 +347,23 @@ const handleOrderTestKit = StudyEngine.ifThen(
   )
 )
 
+// infectieradar-tools fires this event after adding a message for the participant
+// (report "participantNotification"). The email only says that a message is waiting
+// in the portal; the message itself never goes out by email.
+// It is queued rather than sent with sendNow: the management API, which the tools
+// call, has no message sender. The messaging job sends it on its next run.
+// Removing a queued one first means several messages before that run give one email.
+const handleParticipantNotificationAdded = StudyEngine.ifThen(
+  StudyEngine.checkEventKey(CustomEventKeys.participantNotificationAdded),
+  // THEN:
+  StudyEngine.participantActions.messages.remove(messageTypes.participantNotification),
+  StudyEngine.participantActions.messages.add(messageTypes.participantNotification, StudyEngine.timestampWithOffset({ seconds: 0 })),
+)
+
 const customEventRules: Expression[] = [
   handleOrderTestKit,
   handleParticipantIdentifierLinked,
+  handleParticipantNotificationAdded,
 ]
 
 
