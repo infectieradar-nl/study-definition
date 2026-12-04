@@ -347,9 +347,18 @@ const handleOrderTestKit = StudyEngine.ifThen(
   )
 )
 
+// Queued, not sendNow: the management API (called by infectieradar-tools) has no message sender.
+const handleParticipantNotificationAdded = StudyEngine.ifThen(
+  StudyEngine.checkEventKey(CustomEventKeys.participantNotificationAdded),
+  // THEN:
+  StudyEngine.participantActions.messages.remove(messageTypes.participantNotification),
+  StudyEngine.participantActions.messages.add(messageTypes.participantNotification, StudyEngine.timestampWithOffset({ seconds: 0 })),
+)
+
 const customEventRules: Expression[] = [
   handleOrderTestKit,
   handleParticipantIdentifierLinked,
+  handleParticipantNotificationAdded,
 ]
 
 

@@ -39,7 +39,8 @@ export const messageTypes = {
   invitationSelfswabExistingusers: 'invitation-selfswab-existingusers',
   infosAfterSelectionForSwabbing: 'infos-after-selection-for-swabbing',
   onOrderTestKitReceivedNkMonster: 'onOrderTestKitReceived-nk_monster',
-  onOrderTestKitReceivedCorona: 'onOrderTestKitReceived-corona'
+  onOrderTestKitReceivedCorona: 'onOrderTestKitReceived-corona',
+  participantNotification: 'participant-notification',
 }
 
 export const linkingCodeKeys = {
@@ -53,6 +54,7 @@ export const studyCodeLists = {
 export enum CustomEventKeys {
   orderTestKit = 'order-test-kit',
   participantIdentifierLinked = 'participant-identifier-linked',
+  participantNotificationAdded = 'participant-notification-added',
 }
 
 export const studyVariables = {
