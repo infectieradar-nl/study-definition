@@ -323,11 +323,35 @@ class SymptomsQuestion extends Item {
           ])
         },
         {
+          key: '26', role: 'option',
+          disabled: optionDisabled,
+          content: new Map([
+            ["en", "Blood in stool"],
+            ["nl", "Bloed in de ontlasting"],
+          ])
+        },
+        {
+          key: '27', role: 'option',
+          disabled: optionDisabled,
+          content: new Map([
+            ["en", "Mucus in stool"],
+            ["nl", "Slijm in de ontlasting"],
+          ])
+        },
+        {
           key: '18', role: 'option',
           disabled: optionDisabled,
           content: new Map([
             ["en", "Stomach ache"],
             ["nl", "Buikpijn"],
+          ])
+        },
+        {
+          key: '25', role: 'option',
+          disabled: optionDisabled,
+          content: new Map([
+            ["en", "Abdominal cramps"],
+            ["nl", "Buikkramp"],
           ])
         },
         {
