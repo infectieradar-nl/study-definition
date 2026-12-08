@@ -219,6 +219,14 @@ class SymptomsQuestion extends Item {
           ])
         },
         {
+          key: '28', role: 'option',
+          disabled: optionDisabled,
+          content: new Map([
+            ["en", "Hoarse voice"],
+            ["nl", "Hese of schorre stem"],
+          ])
+        },
+        {
           key: '6', role: 'option',
           disabled: optionDisabled,
           content: new Map([
@@ -240,6 +248,14 @@ class SymptomsQuestion extends Item {
           content: new Map([
             ["en", "Headache"],
             ["nl", "Hoofdpijn"],
+          ])
+        },
+        {
+          key: '29', role: 'option',
+          disabled: optionDisabled,
+          content: new Map([
+            ["en", "Dizziness"],
+            ["nl", "Duizelig of licht in het hoofd"],
           ])
         },
         {
