@@ -126,27 +126,6 @@ export class SymptomsGroup extends Group {
   }
 }
 
-class SymptomsTitle extends Item {
-  constructor(parentKey: string) {
-    super(parentKey, 'title');
-  }
-
-  buildItem() {
-    return SurveyItems.display({
-      parentKey: this.parentKey,
-      itemKey: this.itemKey,
-      condition: this.condition,
-      content: [
-        ComponentGenerators.text({
-          content: new Map([
-            ["en", "Please choose if you had any of the following symptoms since your last survey."],
-            ["nl", "Geef alsjeblieft aan of je geen of tenminste één van de volgende klachten hebt gehad in de afgelopen week"],
-          ])
-        }),
-      ]
-    })
-  }
-}
 
 class SymptomsQuestion extends Item {
   optionKeys = {
