@@ -109,23 +109,19 @@ export class HasSymptomsGroup extends Group {
 }
 
 export class SymptomsGroup extends Group {
-  Title: SymptomsTitle;
   QSymptoms: SymptomsQuestion;
 
   constructor(parentKey: string, condition?: Expression) {
     super(parentKey, 'q1')
 
     this.groupEditor.setCondition(condition);
-    this.Title = new SymptomsTitle(this.key);
     this.QSymptoms = new SymptomsQuestion(this.key, true);
   }
 
   buildGroup() {
-    this.addItem(this.Title.get());
     this.addItem(this.QSymptoms.get())
   }
 }
-
 
 class SymptomsQuestion extends Item {
   optionKeys = {
@@ -2744,33 +2740,6 @@ class Q11 extends Item {
       },
     ]
   }
-}
-
-export class SelfSwabTemporaryInfo extends Item {
-  constructor(parentKey: string, condition: Expression) {
-    super(parentKey, 'SelfSwabTemporaryInfo');
-    this.condition = condition;
-  }
-
-  markdownContent = `
-Meld elke week je klachten. Eventuele uitslagen van neus- en keelmonsters die je naar het RIVM hebt gestuurd in verband met het zelftest-onderzoek hoeven niet opnieuw gemeld te worden.
-`
-
-  buildItem(): SurveySingleItem {
-    return SurveyItems.display({
-      parentKey: this.parentKey,
-      itemKey: this.itemKey,
-      condition: this.condition,
-      content: [
-        ComponentGenerators.markdown({
-          content: new Map([
-            ["nl", this.markdownContent],
-          ]),
-        })
-      ]
-    })
-  }
-
 }
 
 export class QWithin24hours extends Item {

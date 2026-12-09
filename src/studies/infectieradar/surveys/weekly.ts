@@ -1,12 +1,10 @@
 import { SurveyDefinition } from "case-editor-tools/surveys/types";
 import { SurveyEngine } from "case-editor-tools/surveys";
-import { FinalText, HasSymptomsGroup, QWithin24hours, SelfSwabTemporaryInfo, SymptomsGroup } from "../questionPools/weeklyQuestions";
+import { FinalText, HasSymptomsGroup, QWithin24hours, SymptomsGroup } from "../questionPools/weeklyQuestions";
 import { surveyKeys } from "../constants";
 import { ParticipantFlags } from "../participantFlags";
 
 class WeeklyDef extends SurveyDefinition {
-  SelfSwabTemporaryInfo: SelfSwabTemporaryInfo;
-
   QWithin24hours: QWithin24hours;
 
   // symptoms:
@@ -34,10 +32,6 @@ class WeeklyDef extends SurveyDefinition {
       ])
     });
 
-    this.SelfSwabTemporaryInfo = new SelfSwabTemporaryInfo(this.key, SurveyEngine.participantFlags.hasKeyAndValue(
-      ParticipantFlags.selfSwabbing.key, ParticipantFlags.selfSwabbing.values.active
-    ));
-
     const isRequired = true;
 
     // Initialize/Configure questions here:
@@ -61,7 +55,6 @@ class WeeklyDef extends SurveyDefinition {
 
   buildSurvey() {
     // Define order of the questions here:
-    this.addItem(this.SelfSwabTemporaryInfo.get());
     this.addItem(this.QWithin24hours.get());
 
     this.addItem(this.Q1.get());
