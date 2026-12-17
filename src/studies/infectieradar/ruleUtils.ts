@@ -76,7 +76,7 @@ const assignSwabSample = (selectionSource: 'random' | 'pienter') => StudyEngine.
     ? StudyEngine.participantActions.updateFlag(ParticipantFlags.selfSwabbingPienterInvitationTime.key, StudyEngine.timestampWithOffset({ seconds: 0 }))
     : StudyEngine.participantActions.removeFlag(ParticipantFlags.selfSwabbingPienterInvitationTime.key),
   StudyEngine.participantActions.reports.updateData(selfSwabbingReportKey, 'selectionSource', selectionSource),
-  StudyEngine.participantActions.assignedSurveys.add(surveyKeys.SwabSample, 'immediate', undefined, StudyEngine.timestampWithOffset({ hours: 12 })),
+  StudyEngine.participantActions.assignedSurveys.add(surveyKeys.SwabSample, 'immediate', undefined, StudyEngine.timestampWithOffset({ hours: 2 })),
 )
 
 const assignSwabNotSelected = () => StudyEngine.do(
